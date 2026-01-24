@@ -20,6 +20,9 @@ VALUES (
 '01/15/2000'
 );
 
-SELECT * FROM users
+
+SELECT * FROM user
 WHERE username = 'testuser'
 AND password = 'hashedpasswordhere';
+
+SELECT * FROM usersDB;
