@@ -1,32 +1,66 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>
-            Create User
-        </title>
-    </head>
 
-    <body>
-        <h1>
-            Create a New User
-        </h1>
-        <form id="userForm">
-            <label>Username:</label><br>
-            <input type="text"><br><br>
+<head>
+    <title>
+        Create User
+    </title>
+</head>
 
-            <label>Password: </label><br>
-            <input type="password"><br><br>
+<body>
+    <h1>
+        Create a New User
+    </h1>
+    <form id="userForm">
+        <label>Username:</label><br>
+        <input type="text" id="username"><br><br>
 
-            <label>First Name: </label><br>
-            <input type="text"><br><br>
+        <label>Password: </label><br>
+        <input type="password" id="passkey"><br><br>
 
-            <label>Last Name: </label><br>
-            <input type="text"><br><br>
+        <label>First Name: </label><br>
+        <input type="text" id="FN"><br><br>
 
-            <label>Birthday (string format)</label><br>
-            <input type="text"><br><br>
+        <label>Last Name: </label><br>
+        <input type="text" id="LN"><br><br>
 
-            <button type="submit">Create User</button>
-        </form>   
-    </body>
+        <label>Birthday (string format)</label><br>
+        <input type="text" id="BD"><br><br>
+
+        <button type="submit">Create User</button>
+    </form>
+
+    <!--This and below is Java Script-->
+        <script>
+            document.getElementById("userForm").addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const username = document.getElementById("username").value;
+                const password = document.getElementById("passkey").value;
+                const firstName = document.getElementById("FN").value;
+                const lastName = document.getElementById("LN").value;
+                const birthday = document.getElementById("BD").value;
+
+                const userData = {
+                    username: username,
+                    password: password,
+                    firstName: firstName,
+                    lastName: lastName,
+                    birthday: birthday
+                };
+
+                fetch("/create-user", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                alert("Form submitted!");
+            });
+
+        </script>
+</body>
+
 </html>
